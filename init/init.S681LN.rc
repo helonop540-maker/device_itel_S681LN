@@ -1,0 +1,9 @@
+on early-init
+    mount debugfs debugfs /sys/kernel/debug
+    chmod 0755 /sys/kernel/debug
+
+on init
+    setprop sys.usb.configfs 1
+
+on property:sys.boot_completed=1
+    setprop init.svc.S681LN ready
